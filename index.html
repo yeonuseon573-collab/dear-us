@@ -1,0 +1,1277 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear, Us.</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 30px 15px 45px;
+  display: flex;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 15%, #fffdfb, #f1e5e2);
+  color: #827271;
+  font-family: Georgia, "Noto Serif KR", serif;
+}
+
+main {
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 36px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin: 0 0 8px;
+  color: #927b7a;
+}
+
+.subtitle {
+  font: 10px sans-serif;
+  letter-spacing: 3px;
+  color: #b49e9a;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+button { cursor: pointer; }
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* 버튼 */
+
+.soft-button {
+  border: 0;
+  border-radius: 9px;
+  background: #e9bdc5;
+  color: white;
+  padding: 12px 17px;
+  font-size: 13px;
+  box-shadow: 0 3px 7px #b99b9b33;
+}
+
+.light-button {
+  border: 1px solid #e6d5d0;
+  border-radius: 9px;
+  background: #fffaf5;
+  color: #917c78;
+  padding: 11px 15px;
+  font-size: 12px;
+}
+
+.top-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 27px 0 18px;
+}
+
+/* 파우치 목록 */
+
+.pouch-list {
+  display: grid;
+  gap: 15px;
+  text-align: left;
+  margin-top: 20px;
+}
+
+.pouch-card {
+  padding: 17px;
+  border-radius: 13px;
+  background: #fffaf6;
+  border: 1px solid #eadbd6;
+  box-shadow: 0 5px 13px #8e77771c;
+}
+
+.pouch-card h3 {
+  font-size: 18px;
+  font-weight: normal;
+  margin: 0 0 6px;
+  color: #927b7a;
+}
+
+.pouch-card p {
+  font: 12px sans-serif;
+  color: #b49e9a;
+  margin: 5px 0;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.card-actions button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 11px;
+  font-size: 11px;
+  background: #f1e6e3;
+  color: #927b7a;
+}
+
+.card-actions .open-pouch {
+  background: #e9bdc5;
+  color: white;
+}
+
+.empty-list {
+  padding: 35px 15px;
+  background: #fffaf6aa;
+  border: 1px dashed #d9c1bb;
+  border-radius: 13px;
+  color: #b49e9a;
+  font: 12px/2 sans-serif;
+}
+
+/* 파우치 생성 */
+
+.panel {
+  background: #fffaf5;
+  border: 1px solid #eadbd6;
+  border-radius: 15px;
+  padding: 23px 19px;
+  margin-top: 25px;
+  text-align: left;
+  box-shadow: 0 7px 20px #8e77771c;
+}
+
+.panel h2 {
+  text-align: center;
+  font-size: 22px;
+  font-weight: normal;
+  color: #987d7b;
+  margin: 0 0 18px;
+}
+
+.panel label {
+  display: block;
+  font: 12px sans-serif;
+  color: #917c78;
+  margin: 14px 0 6px;
+}
+
+.panel input {
+  width: 100%;
+  border: 1px solid #e5d5d0;
+  border-radius: 8px;
+  background: white;
+  color: #766966;
+  padding: 12px;
+  font: 13px sans-serif;
+}
+
+.panel .actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.panel .actions button { flex: 1; }
+
+/* 파우치 */
+
+.book-area {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  perspective: 1600px;
+  margin: 55px auto 25px;
+  padding-right: 12px;
+}
+
+.book {
+  width: 310px;
+  height: 430px;
+  max-width: 85vw;
+  position: relative;
+  transform-style: preserve-3d;
+  filter: drop-shadow(8px 12px 12px #78635b33);
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 9px;
+  right: -12px;
+  width: 13px;
+  height: calc(100% - 15px);
+  border-radius: 0 10px 12px 0;
+  background: repeating-linear-gradient(
+    0deg, #aaa0a0 0px, #aaa0a0 2px,
+    #c8bdbb 3px, #c8bdbb 5px
+  );
+}
+
+.book::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 6px;
+  right: -7px;
+  bottom: -10px;
+  height: 12px;
+  border-radius: 0 0 10px 10px;
+  background: repeating-linear-gradient(
+    90deg, #c8b5b2 0px, #c8b5b2 2px,
+    #e1d1ce 3px, #e1d1ce 5px
+  );
+}
+
+/* 게시판 */
+
+.board {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 7px 13px 13px 7px;
+  background:
+    radial-gradient(#d8c7b8 1px, transparent 1.5px),
+    #f6ebdf;
+  background-size: 15px 15px;
+  box-shadow: inset 0 0 18px #b9a28b33;
+}
+
+.board-header {
+  flex-shrink: 0;
+  padding: 23px 12px 14px;
+  background: #f6ebdf;
+  border-bottom: 1px dashed #d8c3b5;
+}
+
+.board-title {
+  font-size: 21px;
+  font-weight: normal;
+  color: #927c76;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.board-subtitle {
+  font: 9px sans-serif;
+  letter-spacing: 2px;
+  color: #b49c91;
+}
+
+.letter-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 17px 13px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: #c8aaa0 transparent;
+}
+
+.letters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 12px;
+  align-items: start;
+}
+
+.empty-board {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #b49c91;
+  font-family: sans-serif;
+  text-align: center;
+  line-height: 2;
+  font-size: 12px;
+}
+
+.empty-heart {
+  font-size: 30px;
+  color: #d9aeb5;
+  margin-bottom: 10px;
+}
+
+.letter {
+  min-height: 133px;
+  position: relative;
+  padding: 24px 11px 13px;
+  text-align: left;
+  box-shadow: 2px 4px 8px #806c5d25;
+  font-family: sans-serif;
+  font-size: 11px;
+  line-height: 1.9;
+  color: #81716d;
+  overflow-wrap: anywhere;
+  animation: appear .7s both;
+}
+
+.letter:nth-child(odd) { transform: rotate(-1.5deg); }
+.letter:nth-child(even) { transform: rotate(1.5deg); }
+
+.pink { background: #f7dfe1; }
+.yellow { background: #f8edc9; }
+.blue { background: #dce9ed; }
+.white { background: #fffaf0; }
+.lavender { background: #e9e0ee; }
+.green { background: #e3ebdc; }
+
+.pin {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #bd8d8d;
+  box-shadow: 1px 2px 2px #806b6b55;
+}
+
+.letter-name {
+  font-weight: bold;
+  font-size: 10px;
+  margin-bottom: 7px;
+  color: #9b7774;
+}
+
+.letter-message {
+  font-size: 11px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.board-footer {
+  text-align: center;
+  padding: 16px 5px 5px;
+  font: 9px sans-serif;
+  color: #b59c8e;
+  letter-spacing: 2px;
+}
+
+/* 앞표지 */
+
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.5s cubic-bezier(.65,0,.25,1);
+}
+
+.book.open .cover { transform: rotateY(-155deg); }
+
+.cover-side {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 8px 15px 15px 8px;
+  backface-visibility: hidden;
+}
+
+.cover-front {
+  background-color: #f0dddd;
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(153,153,153,.49) 0px,
+      rgba(153,153,153,.49) 4.8px,
+      transparent 5.5px
+    ),
+    repeating-linear-gradient(
+      0deg, #ffffff20 0px, #ffffff20 1px,
+      transparent 1px, transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg, #b99b9b0c 0px, #b99b9b0c 1px,
+      transparent 1px, transparent 5px
+    ),
+    linear-gradient(135deg, #f7e8e6, #eddddd 55%, #e7d2d2);
+  background-size: 48px 48px, 100% 4px, 5px 100%, 100% 100%;
+  border: 1px solid #dfc8c7;
+  box-shadow: inset 0 0 22px #fff8, inset -5px -4px 10px #b69b9b33;
+}
+
+.cover-front::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed #a98f8f55;
+  border-radius: 6px 12px 12px 6px;
+}
+
+.star-patch {
+  position: absolute;
+  left: 25px;
+  bottom: 48px;
+  width: 112px;
+  height: 112px;
+  background: repeating-linear-gradient(
+    0deg, #c7c6c3 0px, #c7c6c3 5px,
+    #f7f4ef 5px, #f7f4ef 10px
+  );
+  clip-path: polygon(
+    50% 0%, 62% 34%, 98% 35%,
+    70% 57%, 80% 96%, 50% 73%,
+    20% 96%, 30% 57%, 2% 35%, 38% 34%
+  );
+  filter: drop-shadow(1px 3px 2px #7775);
+}
+
+.clasp {
+  position: absolute;
+  z-index: 3;
+  right: -1px;
+  top: 39%;
+  width: 27%;
+  height: 24%;
+  background: linear-gradient(135deg, #c2bebe, #999596);
+  border: 2px solid #979291;
+  border-radius: 65% 0 0 65%;
+  box-shadow: inset 2px 2px 7px #fff5, 0 4px 8px #7775;
+}
+
+.button {
+  position: absolute;
+  z-index: 7;
+  right: 5%;
+  top: 48%;
+  transform: translateY(-50%);
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 5px solid #e0dcd7;
+  background: radial-gradient(circle at 35% 30%, #fff, #e8e4df);
+  box-shadow: 0 3px 7px #7776;
+  padding: 0;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  background:
+    radial-gradient(circle at 3px 3px, #898783 2px, transparent 2.5px),
+    radial-gradient(circle at 13px 3px, #898783 2px, transparent 2.5px),
+    radial-gradient(circle at 3px 13px, #898783 2px, transparent 2.5px),
+    radial-gradient(circle at 13px 13px, #898783 2px, transparent 2.5px);
+}
+
+.cover-inside {
+  transform: rotateY(180deg);
+  background: repeating-linear-gradient(
+    0deg, #fffaf3 0px, #fffaf3 4px,
+    #f8f1e9 5px, #fffaf3 6px
+  );
+  border: 1px solid #e4d8d0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: #a28d88;
+}
+
+.inside-title { font-size: 25px; letter-spacing: 2px; }
+.inside-text { font: 10px sans-serif; margin-top: 20px; }
+
+.heart-sticker {
+  position: absolute;
+  z-index: 8;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #f2bdc8;
+  color: white;
+  font-size: 22px;
+  transform: rotate(12deg);
+  box-shadow: 1px 3px 5px #a77b7b55;
+}
+
+/* 볼펜 */
+
+.pen-button {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  top: 43%;
+  width: 48px;
+  height: 155px;
+  border: none;
+  background: transparent;
+  transform: rotate(12deg);
+  filter: drop-shadow(2px 4px 3px #75615d55);
+}
+
+.pen-body {
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  width: 16px;
+  height: 112px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #d9aeb6, #fff0ee 40%, #d8a8b2);
+  border: 1px solid #c99ca6;
+}
+
+.pen-body::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 2px;
+  width: 10px;
+  height: 15px;
+  background: #c58c9b;
+  border-radius: 7px 7px 2px 2px;
+}
+
+.pen-body::after {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: 4px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 14px solid #a58b85;
+}
+
+.pen-label {
+  position: absolute;
+  top: 125px;
+  left: 5px;
+  width: 42px;
+  font: 9px sans-serif;
+  color: #a78b87;
+}
+
+/* 편지창 */
+
+.write-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #594a4a88;
+  padding: 18px;
+  justify-content: center;
+  align-items: center;
+}
+
+.write-modal.show { display: flex; }
+
+.write-card {
+  width: 100%;
+  max-width: 360px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 23px 20px;
+  border-radius: 14px;
+  background: #fffaf5;
+  text-align: left;
+}
+
+.write-title {
+  text-align: center;
+  font-size: 22px;
+  color: #987d7b;
+  margin: 0 0 7px;
+}
+
+.write-description {
+  text-align: center;
+  font: 11px sans-serif;
+  color: #b49e9a;
+  margin-bottom: 20px;
+}
+
+.write-card label {
+  display: block;
+  font: 12px sans-serif;
+  color: #917c78;
+  margin: 13px 0 6px;
+}
+
+.write-card input,
+.write-card textarea,
+.write-card select {
+  width: 100%;
+  border: 1px solid #e5d5d0;
+  border-radius: 8px;
+  background: white;
+  color: #766966;
+  padding: 11px;
+  font: 13px sans-serif;
+}
+
+.write-card textarea {
+  height: 130px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.write-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.write-actions button {
+  flex: 1;
+  border: 0;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.cancel-write { background: #eee6e2; color: #8e7b77; }
+.submit-write { background: #e9bdc5; color: white; }
+
+.hint {
+  font: 11px sans-serif;
+  color: #b49e9a;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}
+
+.footer {
+  margin-top: 48px;
+  font-size: 10px;
+  color: #c1aaa5;
+  letter-spacing: 2px;
+}
+
+@keyframes appear {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 380px) {
+  .book { width: 270px; height: 405px; }
+  .star-patch { width: 95px; height: 95px; }
+  .button { width: 55px; height: 55px; }
+  .pen-button { right: -3px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1 class="logo">Dear, Us.</h1>
+<div class="subtitle">A LITTLE PLACE FOR OUR LETTERS</div>
+
+<!-- 파우치 목록 -->
+<section class="screen active" id="homeScreen">
+
+  <div class="top-actions">
+    <span style="font:12px sans-serif;color:#b49e9a;padding:12px 0">
+      MY LITTLE POUCHES ♡
+    </span>
+    <button class="soft-button" id="createButton">
+      + 새 파우치
+    </button>
+  </div>
+
+  <div class="pouch-list" id="pouchList"></div>
+
+</section>
+
+<!-- 파우치 생성 -->
+<section class="screen" id="createScreen">
+
+  <div class="panel">
+    <h2>Make a Pouch ♡</h2>
+
+    <label for="pouchTitle">파우치 제목</label>
+    <input id="pouchTitle" maxlength="40"
+      placeholder="예: 지민이 졸업 축하">
+
+    <label for="recipient">받는 사람</label>
+    <input id="recipient" maxlength="30"
+      placeholder="예: 지민">
+
+    <label>편지 작성 권한</label>
+    <div style="font:12px/1.8 sans-serif;color:#927b7a;
+      background:#f7eeea;padding:12px;border-radius:8px">
+      ♡ 링크가 있는 사람 누구나 편지를 쓸 수 있어요.
+    </div>
+
+    <div class="actions">
+      <button class="light-button" id="cancelCreate">취소</button>
+      <button class="soft-button" id="savePouch">파우치 만들기 ♡</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- 파우치 화면 -->
+<section class="screen" id="bookScreen">
+
+  <div style="display:flex;justify-content:space-between;
+    gap:8px;margin-top:24px">
+    <button class="light-button" id="backHome">← 내 파우치</button>
+    <button class="light-button" id="shareButton">링크 공유</button>
+  </div>
+
+  <div class="book-area">
+    <div class="book" id="book">
+
+      <section class="board">
+
+        <div class="board-header">
+          <h2 class="board-title" id="boardTitle">Our Letters ♡</h2>
+          <div class="board-subtitle" id="boardRecipient">
+            LITTLE MESSAGES, BIG MEMORIES
+          </div>
+        </div>
+
+        <div class="letter-scroll" id="letterScroll">
+
+          <div class="empty-board" id="emptyBoard">
+            <div class="empty-heart">♡</div>
+            아직 도착한 편지가 없어요.<br>
+            볼펜을 눌러 첫 번째 편지를 써보세요.
+          </div>
+
+          <div class="letters" id="letters"></div>
+
+          <div class="board-footer">KEEP YOUR LITTLE MEMORIES ♡</div>
+
+        </div>
+
+        <button class="heart-sticker" id="close"
+          aria-label="파우치 닫기">♥</button>
+
+      </section>
+
+      <div class="cover">
+        <div class="cover-side cover-front">
+          <div class="star-patch"></div>
+          <div class="clasp"></div>
+          <button class="button" id="open"
+            aria-label="파우치 단추 누르기"></button>
+        </div>
+
+        <div class="cover-side cover-inside">
+          <div class="inside-title">Dear, Us.</div>
+          <div class="inside-text">OUR LITTLE MEMORIES ♡</div>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="pen-button" id="pen" aria-label="편지 쓰기">
+      <span class="pen-body"></span>
+      <span class="pen-label">WRITE ♡</span>
+    </button>
+  </div>
+
+  <div class="hint" id="hint">
+    단추를 눌러 파우치를 펼쳐보세요.
+  </div>
+
+</section>
+
+<div class="footer">MADE WITH LOVE · DEAR, US.</div>
+
+</main>
+
+<!-- 편지 작성창 -->
+<div class="write-modal" id="writeModal">
+
+  <form class="write-card" id="letterForm">
+
+    <h2 class="write-title">Write a Letter ♡</h2>
+
+    <div class="write-description">
+      작은 마음을 편지에 담아보세요.
+    </div>
+
+    <label for="identityMode">편지 작성자 표시</label>
+    <select id="identityMode">
+      <option value="public">닉네임 공개</option>
+      <option value="anonymous">익명으로 공개</option>
+    </select>
+
+    <div id="nicknameArea">
+      <label for="nickname">닉네임</label>
+      <input id="nickname" type="text"
+        maxlength="20" placeholder="예: 작은 별">
+    </div>
+
+    <label for="message">편지 내용</label>
+    <textarea id="message" maxlength="500"
+      placeholder="전하고 싶은 이야기를 적어주세요 ♡"
+      required></textarea>
+
+    <label for="paperColor">편지지 디자인</label>
+    <select id="paperColor">
+      <option value="pink">딸기 우유 핑크</option>
+      <option value="yellow">버터 크림 옐로</option>
+      <option value="blue">소다 블루</option>
+      <option value="lavender">라벤더</option>
+      <option value="white">크림 화이트</option>
+      <option value="green">민트 그린</option>
+    </select>
+
+    <div class="write-actions">
+      <button type="button" class="cancel-write" id="cancelWrite">
+        취소
+      </button>
+      <button type="submit" class="submit-write">
+        편지 붙이기 ♡
+      </button>
+    </div>
+
+  </form>
+
+</div>
+
+<script>
+const STORAGE_KEY = "dear-us-pouches-v2";
+
+const homeScreen = document.getElementById("homeScreen");
+const createScreen = document.getElementById("createScreen");
+const bookScreen = document.getElementById("bookScreen");
+
+const pouchList = document.getElementById("pouchList");
+const createButton = document.getElementById("createButton");
+const cancelCreate = document.getElementById("cancelCreate");
+const savePouch = document.getElementById("savePouch");
+
+const pouchTitleInput = document.getElementById("pouchTitle");
+const recipientInput = document.getElementById("recipient");
+
+const book = document.getElementById("book");
+const openButton = document.getElementById("open");
+const closeButton = document.getElementById("close");
+const backHome = document.getElementById("backHome");
+const shareButton = document.getElementById("shareButton");
+
+const pen = document.getElementById("pen");
+const modal = document.getElementById("writeModal");
+const form = document.getElementById("letterForm");
+const cancelWrite = document.getElementById("cancelWrite");
+
+const letters = document.getElementById("letters");
+const scroll = document.getElementById("letterScroll");
+const emptyBoard = document.getElementById("emptyBoard");
+
+const identityMode = document.getElementById("identityMode");
+const nicknameArea = document.getElementById("nicknameArea");
+const nicknameInput = document.getElementById("nickname");
+
+const colors = [
+  "pink", "yellow", "blue",
+  "lavender", "white", "green"
+];
+
+let pouches = [];
+let currentPouchId = null;
+
+// 저장 및 불러오기
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(pouches));
+}
+
+function loadData() {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    pouches = Array.isArray(data) ? data : [];
+
+    pouches = pouches.filter(p =>
+      p &&
+      typeof p.id === "string" &&
+      typeof p.title === "string" &&
+      typeof p.recipient === "string" &&
+      Array.isArray(p.letters)
+    );
+  } catch {
+    pouches = [];
+  }
+}
+
+// 화면 전환
+function showScreen(screen) {
+  [homeScreen, createScreen, bookScreen].forEach(s => {
+    s.classList.remove("active");
+  });
+
+  screen.classList.add("active");
+}
+
+// 고유 ID 생성
+function makeId() {
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2, 9);
+}
+
+// 공유 링크
+function getShareUrl(id) {
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("pouch", id);
+  return url.toString();
+}
+
+// 파우치 목록
+function renderPouches() {
+  pouchList.innerHTML = "";
+
+  if (pouches.length === 0) {
+    pouchList.innerHTML = `
+      <div class="empty-list">
+        아직 만든 파우치가 없어요.<br>
+        + 새 파우치 버튼을 눌러 첫 파우치를 만들어보세요 ♡
+      </div>`;
+    return;
+  }
+
+  pouches.forEach(pouch => {
+    const card = document.createElement("article");
+    card.className = "pouch-card";
+
+    const title = document.createElement("h3");
+    title.textContent = "♡ " + pouch.title;
+
+    const recipient = document.createElement("p");
+    recipient.textContent = "To. " + pouch.recipient;
+
+    const count = document.createElement("p");
+    count.textContent = "편지 " + pouch.letters.length + "개";
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const open = document.createElement("button");
+    open.className = "open-pouch";
+    open.textContent = "파우치 열기";
+    open.addEventListener("click", () => openPouch(pouch.id));
+
+    const share = document.createElement("button");
+    share.textContent = "공유 링크";
+    share.addEventListener("click", () => sharePouch(pouch.id));
+
+    const remove = document.createElement("button");
+    remove.textContent = "삭제";
+    remove.addEventListener("click", () => deletePouch(pouch.id));
+
+    actions.append(open, share, remove);
+    card.append(title, recipient, count, actions);
+    pouchList.appendChild(card);
+  });
+}
+
+// 파우치 생성
+createButton.addEventListener("click", () => {
+  pouchTitleInput.value = "";
+  recipientInput.value = "";
+  showScreen(createScreen);
+});
+
+cancelCreate.addEventListener("click", () => {
+  showScreen(homeScreen);
+});
+
+savePouch.addEventListener("click", () => {
+  const title = pouchTitleInput.value.trim();
+  const recipient = recipientInput.value.trim();
+
+  if (!title || !recipient) {
+    alert("파우치 제목과 받는 사람을 입력해주세요.");
+    return;
+  }
+
+  const pouch = {
+    id: makeId(),
+    title,
+    recipient,
+    letters: [],
+    createdAt: new Date().toISOString()
+  };
+
+  pouches.push(pouch);
+
+  try {
+    saveData();
+  } catch {
+    pouches.pop();
+    alert("저장 공간이 부족해요.");
+    return;
+  }
+
+  renderPouches();
+  openPouch(pouch.id);
+});
+
+// 파우치 열기
+function openPouch(id) {
+  const pouch = pouches.find(p => p.id === id);
+
+  if (!pouch) {
+    alert("해당 파우치를 찾을 수 없어요.");
+    return;
+  }
+
+  currentPouchId = id;
+
+  document.getElementById("boardTitle").textContent =
+    pouch.title;
+
+  document.getElementById("boardRecipient").textContent =
+    "TO. " + pouch.recipient + " ♡";
+
+  renderLetters();
+  book.classList.remove("open");
+
+  document.getElementById("hint").textContent =
+    "단추를 눌러 파우치를 펼쳐보세요.";
+
+  showScreen(bookScreen);
+}
+
+// 편지판 표시
+function renderLetters() {
+  letters.innerHTML = "";
+
+  const pouch = pouches.find(p => p.id === currentPouchId);
+  if (!pouch) return;
+
+  emptyBoard.style.display =
+    pouch.letters.length ? "none" : "flex";
+
+  pouch.letters.forEach(addLetterToBoard);
+}
+
+// 편지 생성
+function addLetterToBoard(data) {
+  const letter = document.createElement("article");
+  letter.className = "letter " + data.color;
+
+  const pin = document.createElement("div");
+  pin.className = "pin";
+
+  const name = document.createElement("div");
+  name.className = "letter-name";
+  name.textContent = data.author;
+
+  const content = document.createElement("div");
+  content.className = "letter-message";
+  content.textContent = data.message;
+
+  letter.append(pin, name, content);
+  letters.appendChild(letter);
+}
+
+// 파우치 애니메이션
+function openBook() {
+  book.classList.add("open");
+  document.getElementById("hint").textContent =
+    "편지들을 위아래로 넘겨보세요 ♡";
+}
+
+openButton.addEventListener("click", openBook);
+
+closeButton.addEventListener("click", () => {
+  book.classList.remove("open");
+
+  document.getElementById("hint").textContent =
+    "단추를 눌러 파우치를 펼쳐보세요.";
+});
+
+// 익명 선택
+identityMode.addEventListener("change", () => {
+  const anonymous = identityMode.value === "anonymous";
+
+  nicknameArea.style.display = anonymous ? "none" : "block";
+  nicknameInput.required = !anonymous;
+});
+
+// 볼펜 누르기
+pen.addEventListener("click", () => {
+  if (!currentPouchId) return;
+
+  openBook();
+
+  setTimeout(() => {
+    modal.classList.add("show");
+    identityMode.value = "public";
+    nicknameArea.style.display = "block";
+    nicknameInput.required = true;
+    nicknameInput.focus();
+  }, 900);
+});
+
+// 작성창 닫기
+function closeWriteModal() {
+  modal.classList.remove("show");
+  form.reset();
+  nicknameArea.style.display = "block";
+  nicknameInput.required = true;
+}
+
+cancelWrite.addEventListener("click", closeWriteModal);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    closeWriteModal();
+  }
+});
+
+// 편지 제출
+form.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const pouch = pouches.find(p => p.id === currentPouchId);
+  if (!pouch) return;
+
+  const mode = identityMode.value;
+  const nickname = nicknameInput.value.trim();
+  const message = document.getElementById("message").value.trim();
+  const color = document.getElementById("paperColor").value;
+
+  if (mode === "public" && !nickname) {
+    alert("닉네임을 입력해주세요.");
+    return;
+  }
+
+  if (!message || !colors.includes(color)) {
+    alert("편지 내용을 확인해주세요.");
+    return;
+  }
+
+  const newLetter = {
+    id: makeId(),
+    author: mode === "anonymous" ? "익명" : "From. " + nickname,
+    message,
+    color,
+    createdAt: new Date().toISOString()
+  };
+
+  pouch.letters.push(newLetter);
+
+  try {
+    saveData();
+  } catch {
+    pouch.letters.pop();
+    alert("편지를 저장하지 못했어요.");
+    return;
+  }
+
+  renderLetters();
+  renderPouches();
+  closeWriteModal();
+
+  document.getElementById("hint").textContent =
+    "새로운 편지가 도착했어요 ♡";
+
+  setTimeout(() => {
+    scroll.scrollTo({
+      top: scroll.scrollHeight,
+      behavior: "smooth"
+    });
+  }, 150);
+});
+
+// 공유 링크 복사
+async function sharePouch(id) {
+  const link = getShareUrl(id);
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "Dear, Us.",
+        text: "우리의 편지를 남겨줘 ♡",
+        url: link
+      });
+    } catch (error) {
+      // 공유 취소
+    }
+  } else {
+    try {
+      await navigator.clipboard.writeText(link);
+      alert("공유 링크를 복사했어요 ♡");
+    } catch {
+      prompt("아래 링크를 복사해주세요.", link);
+    }
+  }
+}
+
+shareButton.addEventListener("click", () => {
+  if (currentPouchId) sharePouch(currentPouchId);
+});
+
+// 파우치 삭제
+function deletePouch(id) {
+  if (!confirm("이 파우치를 삭제할까요?")) return;
+
+  pouches = pouches.filter(p => p.id !== id);
+
+  try {
+    saveData();
+    renderPouches();
+  } catch {
+    alert("삭제 내용을 저장하지 못했어요.");
+  }
+}
+
+// 목록으로 돌아가기
+backHome.addEventListener("click", () => {
+  currentPouchId = null;
+  renderPouches();
+  showScreen(homeScreen);
+});
+
+// 공유 주소 확인
+function checkShareLink() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("pouch");
+
+  if (!id) return;
+
+  const pouch = pouches.find(p => p.id === id);
+
+  if (pouch) {
+    openPouch(id);
+  } else {
+    alert(
+      "이 파우치는 현재 브라우저에 저장되어 있지 않아요. 실제 공유 기능을 사용하려면 데이터베이스 연결이 필요해요."
+    );
+  }
+}
+
+// 처음 실행
+loadData();
+renderPouches();
+checkShareLink();
+
+</script>
+</body>
+</html>
